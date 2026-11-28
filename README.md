@@ -9,6 +9,22 @@ This is a client install. The device gets a `100.x` tailnet address; other
 devices on your tailnet can reach its SSH/SFTP and any service it runs, and it
 can reach the rest of the tailnet.
 
+> [!WARNING]
+> **Use at your own risk.** This is an unofficial script, not something Anbernic,
+> the KNULLI team or Tailscale supports. It runs as `root` on your handheld,
+> downloads a third-party binary, replaces the files in `/userdata/tailscale/`,
+> and registers a service that starts at boot. It has only been run against one
+> device (RG35XX H, KNULLI Scarab) and comes with no warranty of any kind.
+>
+> Read it before you run it rather than piping it blind, back up your SD card's
+> `/userdata` if you care about what is on it, and know your way out beforehand:
+> see [Uninstall](#uninstall) and the recovery note at the end of
+> [Troubleshooting](#troubleshooting).
+>
+> If a downloaded `curl | bash` as `root` is not something you are comfortable
+> with, use the [copy it over and read it first](#install) route instead. Nothing
+> here is urgent enough to skip that.
+
 ## What this does not do
 
 - No `--advertise-routes`: the device is not a subnet router. The installer
@@ -245,6 +261,21 @@ SFTP and small transfers; not fast enough to be a good exit node.
 **`tailscale up` hangs after printing a URL**
 It is waiting for you to authorise the node. Open the URL, log in, approve, then
 the command returns. Use `--no-login` next time if you prefer to do it manually.
+
+**Getting back out if something goes wrong**
+Nothing this script writes lives outside `/userdata`, so a bad install can always
+be undone without reflashing. If SSH still works:
+
+```bash
+knulli-services disable tailscale
+knulli-services stop tailscale
+rm -f /userdata/system/services/tailscale
+```
+
+If SSH does not come back, power the device off, put the SD card in a computer
+and delete `system/services/tailscale` from the `SHARE` partition (`/userdata`).
+The device boots without it. Delete `/userdata/tailscale` too if you want the
+binaries gone.
 
 ## Files
 
