@@ -1,9 +1,9 @@
 # Knulli Tailscale (client-only)
 
 Installs [Tailscale](https://tailscale.com) on a Knulli handheld so it can join an
-existing tailnet as a regular node. Written for and tested against an **Anbernic
-RG35XX H running Knulli Scarab**, but the same setup should apply to other
-Knulli devices with an internet connection.
+existing tailnet as a regular node. Written for and tested on the devices in
+[Tested on](#tested-on); the same setup should apply to other Knulli devices
+with an internet connection.
 
 This is a client install. The device gets a `100.x` tailnet address; other
 devices on your tailnet can reach its SSH/SFTP and any service it runs, and it
@@ -13,8 +13,9 @@ can reach the rest of the tailnet.
 > **Use at your own risk.** This is an unofficial script, not something Anbernic,
 > the KNULLI team or Tailscale supports. It runs as `root` on your handheld,
 > downloads a third-party binary, replaces the files in `/userdata/tailscale/`,
-> and registers a service that starts at boot. It has only been run against one
-> device (RG35XX H, KNULLI Scarab) and comes with no warranty of any kind.
+> and registers a service that starts at boot. It has only been run on the
+> devices listed under [Tested on](#tested-on) and comes with no warranty of any
+> kind.
 >
 > Read it before you run it rather than piping it blind, back up your SD card's
 > `/userdata` if you care about what is on it, and know your way out beforehand:
@@ -24,6 +25,16 @@ can reach the rest of the tailnet.
 > If a downloaded `curl | bash` as `root` is not something you are comfortable
 > with, use the [copy it over and read it first](#install) route instead. Nothing
 > here is urgent enough to skip that.
+
+## Tested on
+
+| Device | Firmware | State |
+|---|---|---|
+| Anbernic RG35XX H | KNULLI Scarab | Working |
+
+Other Knulli devices that report `aarch64` or `armv7l` and ship
+`knulli-services` should behave the same way. If you run it on something else,
+a row here is a useful pull request.
 
 ## What this does not do
 
